@@ -57,7 +57,7 @@ GSAP is used under its standard no-charge license: https://gsap.com/standard-lic
 - **Marketing:** 27 skills from [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills), picked for a local business: copywriting, copy-editing, SEO, schema, social, emails, ads, competitors, offers, referrals and more.
 - **Writing:** [Humanizer](https://github.com/blader/humanizer), which takes AI tells out of text.
 - **Research:** [Last 30 days](https://github.com/mvanhorn/last30days-skill). Its demo images were left out. It works best with the optional API keys its README lists.
-- **Anthropic:** canvas-design, theme-factory, doc-coauthoring, webapp-testing, algorithmic-art and web-artifacts-builder from [anthropics/skills](https://github.com/anthropics/skills).
+- **Anthropic:** canvas-design, theme-factory, webapp-testing, algorithmic-art and web-artifacts-builder from [anthropics/skills](https://github.com/anthropics/skills).
 - **Workflow:** all 15 skills from [Superpowers](https://github.com/obra/superpowers), without its startup hook.
 
 Each set keeps its license: the Anthropic skills carry their own `LICENSE.txt`, and the others are in `.claude/skill-licenses/`. These are copies; to update one, copy the newer version from its repository.
