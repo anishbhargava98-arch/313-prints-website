@@ -4,9 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>313 Prints | Custom printing in Dearborn, Michigan</title>
-<meta name="claude:search" content="Homepage for 313 Prints, a custom printing business in Dearborn, Michigan, with smooth scrolling and scroll-linked motion. Black and charcoal with warm white paper and a 313 orange spot colour, condensed signage headlines, crop marks and colour bars. Pinned chapters of example print categories, a halftone close-up, a sideways gallery of illustrative sample work, about, why choose us and a quote request form. Print shop website, small business landing page.">
 <meta name="description" content="313 Prints is a custom printing business in Dearborn, Michigan. Bring a logo, a sketch or an idea and ask for a quote.">
 <meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://anishbhargava98-arch.github.io/313-prints-website/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="313 Prints">
+<meta property="og:title" content="313 Prints | Custom printing in Dearborn, Michigan">
+<meta property="og:description" content="313 Prints is a custom printing business in Dearborn, Michigan. Bring a logo, a sketch or an idea and ask for a quote.">
+<meta property="og:url" content="https://anishbhargava98-arch.github.io/313-prints-website/">
+<meta property="og:image" content="https://anishbhargava98-arch.github.io/313-prints-website/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="313 Prints. Your ideas. Our print. Custom printing in Dearborn, Michigan.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Replace with the full address, phone and hours once confirmed; keep them matching the page and the Google Business Profile -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "LocalBusiness",
+   "@id": "https://anishbhargava98-arch.github.io/313-prints-website/#business",
+   "name": "313 Prints",
+   "description": "313 Prints is a custom printing business in Dearborn, Michigan. Bring a logo, a sketch or an idea and ask for a quote.",
+   "url": "https://anishbhargava98-arch.github.io/313-prints-website/",
+   "image": "https://anishbhargava98-arch.github.io/313-prints-website/assets/img/og.jpg",
+   "logo": "https://anishbhargava98-arch.github.io/313-prints-website/assets/apple-touch-icon.png",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dearborn",
+    "addressRegion": "MI",
+    "addressCountry": "US"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Dearborn, Michigan"
+   },
+   "slogan": "Your ideas. Our print."
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://anishbhargava98-arch.github.io/313-prints-website/#website",
+   "name": "313 Prints",
+   "url": "https://anishbhargava98-arch.github.io/313-prints-website/",
+   "publisher": {
+    "@id": "https://anishbhargava98-arch.github.io/313-prints-website/#business"
+   },
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
 <link rel="preload" href="assets/fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero.webp" as="image" imagesrcset="assets/img/hero-1100.webp 1100w, assets/img/hero.webp 2000w" imagesizes="100vw">
 <style>
@@ -75,6 +126,7 @@ a,button,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:va
 .band{padding:var(--band) var(--gutter)}
 .dark{background:var(--charcoal);color:var(--text-on-dark)}
 .black{background:var(--black);color:var(--text-on-dark)}
+.dark,.black,.hero,.ticket,.site-head,.nav-panel,.viewer,.site-foot{color-scheme:dark}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:1rem;top:-4rem;z-index:80;background:var(--orange);color:var(--black);padding:.75rem 1rem;font-weight:700;text-decoration:none}
 .skip:focus{top:1rem}
@@ -254,6 +306,8 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:var(--text-on-dark-soft)}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline-offset:0;border-color:var(--orange)}
 .field [aria-invalid="true"]{border-color:var(--error-on-dark)}
+.err .fix{padding:0;border:0;background:none;color:var(--text-on-dark);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.err .fix:hover{color:var(--orange-hover)}
 .err{font-size:var(--step-s);line-height:1.4;color:var(--error-on-dark);min-height:1.4em;margin-top:-.1rem}
 .form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.75rem}
 .form-note{display:flex;gap:.6rem;align-items:flex-start;flex:1 1 18rem;margin:0;font-size:var(--step-s);color:var(--text-on-dark-soft)}
@@ -284,8 +338,13 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
   .about-grid,.quote-grid,.detail-grid{grid-template-columns:minmax(0,1fr)}
   .about-mark{font-size:clamp(9rem,34vw,16rem)}
 }
+@media (max-width:359px){
+  .logo span{display:none}
+}
 @media (max-width:880px){
-  .nav-links,.nav .btn{display:none}
+  .nav-links{display:none}
+  .nav{gap:.75rem}
+  .nav .btn{padding:0 .9rem;font-size:.9375rem}
   .menu-btn{display:grid}
   .nav-panel{position:absolute;left:0;right:0;top:100%;background:var(--black);color:var(--text-on-dark);border-bottom:1px solid var(--rule-dark);padding:.5rem var(--gutter) 1.5rem}
   .nav-panel[hidden]{display:none}
@@ -471,7 +530,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
       <p>Paper, ink and finish change how a piece feels in your hand. Tell us what it’s for, and we’ll talk through the options with you.</p>
     </div>
     <figure class="macro">
-      <div class="crop"><div class="macro-in"><img id="macro-img" src="assets/img/macro.webp" width="2000" height="1250" loading="lazy" alt="Extreme close-up of an orange print: halftone dots, the edge of large black letters, a registration mark and a colour bar."></div></div>
+      <div class="crop"><div class="macro-in"><img id="macro-img" src="assets/img/macro.webp" width="2000" height="1250" loading="lazy" alt="Extreme close-up of an orange print: halftone dots, the edge of large black letters, a registration mark and a color bar."></div></div>
       <figcaption>Concept render of a halftone print, up close.</figcaption>
     </figure>
   </div>
@@ -526,7 +585,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
     <div>
       <h2 id="about-h">A print shop in Dearborn, Michigan.</h2>
       <p>313 Prints is a custom printing business based in Dearborn. The work is for the people, businesses and events that call this area home.</p>
-      <p>Whether it’s a first set of business cards or the signs for a big opening, the job is the same: take your idea and turn it into something printed that you’re proud to hand out, hang up or wear.</p>
+      <p>It might be a first set of business cards or the signs for a big opening. Either way, we start from your idea.</p>
       <div class="story">
         <h3>Placeholder: your story</h3>
         <p>Add the real details here before launch. For example:</p>
@@ -550,7 +609,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <ul class="promises">
       <li><span class="rule" aria-hidden="true"></span><svg aria-hidden="true"><use href="#tick"/></svg><h3>Your idea leads</h3><p>Bring a sketch, a file or a sentence. We’ll help shape it into something ready to print.</p></li>
-      <li><span class="rule" aria-hidden="true"></span><svg aria-hidden="true"><use href="#tick"/></svg><h3>Print that looks right</h3><p>Colour, paper and finish all change how a piece feels. We’ll talk them through with you.</p></li>
+      <li><span class="rule" aria-hidden="true"></span><svg aria-hidden="true"><use href="#tick"/></svg><h3>Print that looks right</h3><p>We’ll look over your file with you and go through color and paper before anything is printed.</p></li>
       <li><span class="rule" aria-hidden="true"></span><svg aria-hidden="true"><use href="#tick"/></svg><h3>Made to fit the job</h3><p>Sizes, quantities and materials chosen for what you need, from a small run to a big order.</p></li>
       <li><span class="rule" aria-hidden="true"></span><svg aria-hidden="true"><use href="#tick"/></svg><h3>Straight answers</h3><p>Clear options, timing and cost from your first question to the finished order.</p></li>
     </ul>
@@ -575,7 +634,7 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
     <div class="ticket crop">
       <div class="ticket-head">
         <h3>Job ticket</h3>
-        <span>All fields are required</span>
+        <span>All fields except quantity are required</span>
       </div>
       <form id="qform" novalidate>
         <div class="fields">
@@ -607,13 +666,13 @@ input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
             <span class="err" id="e-type" aria-live="polite"></span>
           </div>
           <div class="field">
-            <label for="f-qty">Quantity <span class="hint">(an estimate is fine)</span></label>
-            <input id="f-qty" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 250" autocomplete="off" required aria-describedby="e-qty">
+            <label for="f-qty">Quantity <span class="hint">(optional, an estimate is fine)</span></label>
+            <input id="f-qty" name="quantity" type="text" inputmode="numeric" placeholder="e.g. 250" autocomplete="off" aria-describedby="e-qty">
             <span class="err" id="e-qty" aria-live="polite"></span>
           </div>
           <div class="field full">
             <label for="f-desc">Project description</label>
-            <textarea id="f-desc" name="description" autocomplete="off" required aria-describedby="e-desc" placeholder="Size, colours, materials, deadline, and whether you already have a design…"></textarea>
+            <textarea id="f-desc" name="description" autocomplete="off" required aria-describedby="e-desc" placeholder="Size, colors, materials, deadline, and whether you already have a design…"></textarea>
             <span class="err" id="e-desc" aria-live="polite"></span>
           </div>
         </div>

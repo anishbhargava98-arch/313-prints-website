@@ -30,6 +30,8 @@ The page marks everything the owner still has to supply with a dashed orange pla
 - **About:** the real story (who runs 313 Prints, how it started, where in Dearborn it is).
 - **Services:** confirm which of the six categories 313 Prints offers. Remove any it doesn't, and take the "Example category" tag off the ones it does.
 - **Pictures:** every image in `assets/img/` is a concept render made for this page, not a photo of a real job. Replace them with photos of finished 313 Prints work (with each customer's permission) and update the captions and alt text.
+- **Search details:** the page tells Google it is a local business in Dearborn, Michigan, in the `application/ld+json` block in `index.html`. Once you have them, add the street address, phone and hours there too, matching the page and your Google Business Profile exactly. If you move to your own domain, change the GitHub Pages address in that block and in the `canonical` and `og:` tags.
+- **Google Business Profile:** set one up at https://business.google.com. For a local shop it matters more for showing up on Google Maps than anything on the website.
 - **Quote form:** the form doesn't send anything yet. It checks the fields and gives the visitor a summary to copy and send. To make it send, connect a form service or backend, then change the "Prepare my request" button and the note under it.
 
 ## Files

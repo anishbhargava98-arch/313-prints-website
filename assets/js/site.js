@@ -108,7 +108,7 @@
     'f-name': [v => v.trim().length > 0, 'Enter your name.'],
     'f-email': [v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Enter an email address like name@example.com.'],
     'f-type': [v => v !== '', 'Choose a project type, or pick Something else.'],
-    'f-qty': [v => v.trim().length > 0, 'Enter a quantity. A rough number is fine.'],
+    'f-qty': [() => true, ''],
     'f-desc': [v => v.trim().length >= 10, 'Describe the project in a sentence or two.']
   };
   const errId = { 'f-name': 'e-name', 'f-email': 'e-email', 'f-type': 'e-type', 'f-qty': 'e-qty', 'f-desc': 'e-desc' };
@@ -123,12 +123,34 @@
     el.addEventListener('blur', () => { if (el.value) checkField(id); });
     el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') checkField(id); });
   });
+  /* email: offer a one-tap fix for common domain typos (gmail.con, gmial.com, ...) */
+  const typos = { gmail: ['gmial', 'gmai', 'gamil', 'gmal', 'gnail', 'gmaill'], yahoo: ['yaho', 'yahooo', 'yhoo'], hotmail: ['hotmal', 'hotmial', 'hotmai', 'homail'], outlook: ['outlok', 'outloo', 'outllok'], icloud: ['iclod', 'icoud', 'icluod'] };
+  const tlds = { con: 'com', cmo: 'com', co: 'com', vom: 'com', comm: 'com', om: 'com' };
+  const emailEl = $('#f-email'), emailErr = $('#e-email');
+  const suggest = v => {
+    const m = /^([^\s@]+)@([^\s@.]+)\.([^\s@]+)$/.exec(v.trim()); if (!m) return null;
+    let [, user, name, tld] = m; name = name.toLowerCase(); tld = tld.toLowerCase();
+    let fixed = Object.keys(typos).find(k => typos[k].includes(name)) || name;
+    if (Object.keys(typos).includes(fixed) && tlds[tld]) tld = tlds[tld];
+    const out = `${user}@${fixed}.${tld}`;
+    return out.toLowerCase() === v.trim().toLowerCase() ? null : out;
+  };
+  emailEl.addEventListener('blur', () => {
+    if (emailEl.getAttribute('aria-invalid') === 'true') return;
+    const s = suggest(emailEl.value); if (!s) return;
+    emailErr.textContent = 'Did you mean ';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fix'; b.textContent = s;
+    b.addEventListener('click', () => { emailEl.value = s; emailErr.textContent = ''; emailEl.focus(); });
+    emailErr.append(b, '?');
+  });
+  emailEl.addEventListener('input', () => { if (emailErr.querySelector('.fix')) emailErr.textContent = ''; });
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     const bad = Object.keys(rules).filter(id => !checkField(id));
     if (bad.length) { document.getElementById(bad[0]).focus(); result.hidden = true; return; }
     const f = new FormData(form);
-    out.textContent = `Quote request for 313 Prints\n\nName: ${f.get('name').trim()}\nEmail: ${f.get('email').trim()}\nProject type: ${f.get('project')}\nQuantity: ${f.get('quantity').trim()}\n\nProject description:\n${f.get('description').trim()}`;
+    out.textContent = `Quote request for 313 Prints\n\nName: ${f.get('name').trim()}\nEmail: ${f.get('email').trim()}\nProject type: ${f.get('project')}\nQuantity: ${f.get('quantity').trim() || 'Not sure yet'}\n\nProject description:\n${f.get('description').trim()}`;
     result.hidden = false; $('#copied').textContent = '';
     result.focus();
     window.ScrollTrigger && ScrollTrigger.refresh();
