@@ -8,17 +8,35 @@
   const head = $('#site-head');
   let smoother = null;
 
-  /* ---------- scrolling helper: works with or without smooth scrolling ---------- */
-  /* if the page re-measures mid-jump, aim again at the same place */
+  /* ---------- scrolling helper: works with or without smooth scrolling ----------
+     Near targets glide. Far targets cut: the page fades out, jumps, and fades back in,
+     so a menu click doesn't fly through every section on the way. */
   let aim = null, aimT;
+  const offset = () => head.offsetHeight + 8;
+  const content = () => $('#smooth-content') || $('main');
+  const jumpNow = el => {
+    if (smoother) smoother.scrollTo(el, false, 'top ' + offset() + 'px');
+    else scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset(), behavior: 'instant' });
+  };
   const scrollToEl = (el, focusEl) => {
     if (!el) return;
-    if (smoother) {
-      aim = el; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 2000);
-      smoother.scrollTo(el, true, 'top ' + (head.offsetHeight + 8) + 'px');
+    const here = smoother ? smoother.scrollTop() : scrollY;
+    const to = smoother ? smoother.offset(el, 'top ' + offset() + 'px') : el.getBoundingClientRect().top + scrollY - offset();
+    const far = Math.abs(to - here) > innerHeight * 1.5;
+    const g = window.gsap;
+    let wait = 0;
+    if (smoother) { aim = el; clearTimeout(aimT); aimT = setTimeout(() => { aim = null; }, 1500); }
+    if (reduce.matches) jumpNow(el);
+    else if (far && g) {
+      const c = content(); wait = 420;
+      g.to(c, { opacity: 0, duration: .16, ease: 'power1.in', onComplete: () => {
+        jumpNow(el);
+        g.to(c, { opacity: 1, duration: .32, ease: 'power2.out', delay: .04, clearProps: 'opacity' });
+      } });
     }
-    else el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
-    if (focusEl) setTimeout(() => focusEl.focus({ preventScroll: true }), smoother ? 900 : 450);
+    else if (smoother) { smoother.scrollTo(el, true, 'top ' + offset() + 'px'); wait = 700; }
+    else { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); wait = 450; }
+    if (focusEl) setTimeout(() => focusEl.focus({ preventScroll: true }), wait);
   };
 
   /* ---------- mobile menu ---------- */
@@ -137,7 +155,7 @@
 
       /* smooth scrolling, desktop pointers only (touch keeps native momentum) */
       if (desk && fine && window.ScrollSmoother) {
-        smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: 1.15, effects: true, normalizeScroll: false });
+        smoother = ScrollSmoother.create({ wrapper: '#smooth-wrapper', content: '#smooth-content', smooth: .7, effects: true, normalizeScroll: false });
         root.classList.add('smooth');
         ScrollTrigger.create({ start: 0, end: 'max', onUpdate: setSolid });
       }
@@ -172,8 +190,8 @@
         const tl = gsap.timeline({
           defaults: { ease: 'power2.inOut' },
           scrollTrigger: {
-            trigger: '#ch-pin', start: 'top top', end: () => '+=' + (n - 1) * innerHeight * .8,
-            pin: true, scrub: 1, anticipatePin: 1,
+            trigger: '#ch-pin', start: 'top top', end: () => '+=' + (n - 1) * innerHeight * .55,
+            pin: true, scrub: .5, anticipatePin: 1,
             snap: { snapTo: 'labels', duration: { min: .25, max: .7 }, delay: .05, ease: 'power2.inOut' },
             onUpdate: self => {
               const i = Math.min(n - 1, Math.round(self.progress * (n - 1)));
@@ -207,7 +225,7 @@
         const dist = () => Math.max(0, track.scrollWidth - innerWidth + parseFloat(getComputedStyle(track.parentElement).paddingLeft || 0));
         const tween = gsap.to(track, {
           x: () => -dist(), ease: 'none',
-          scrollTrigger: { trigger: '#work-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: '#work-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true }
         });
         /* keyboard: bring a focused card into view */
         track.addEventListener('focusin', e => {
@@ -243,7 +261,7 @@
       /* land on a section when the page opens with a hash */
       if (location.hash.length > 1) {
         const t = document.getElementById(location.hash.slice(1));
-        if (t) requestAnimationFrame(() => { ScrollTrigger.refresh(); scrollToEl(t); });
+        if (t) requestAnimationFrame(() => { ScrollTrigger.refresh(); jumpNow(t); });
       }
 
       return () => {
@@ -254,6 +272,6 @@
     });
 
     addEventListener('load', () => ScrollTrigger.refresh());
-    ScrollTrigger.addEventListener('refresh', () => { if (aim && smoother) smoother.scrollTo(aim, true, 'top ' + (head.offsetHeight + 8) + 'px'); });
+    ScrollTrigger.addEventListener('refresh', () => { if (aim && smoother) smoother.scrollTo(aim, false, 'top ' + offset() + 'px'); });
   }
 }

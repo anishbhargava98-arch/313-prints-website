@@ -41,14 +41,14 @@ The homepage is built as a press sheet: warm paper stock, black ink, and one spo
 GSAP 3.15 (ScrollTrigger, ScrollSmoother), self-hosted in `assets/js/`, driven from `assets/js/site.js` through `gsap.matchMedia`.
 
 - Only under `prefers-reduced-motion: no-preference`. Reduced motion and no-JS get the full page laid out flat, nothing hidden.
-- Smooth scrolling (ScrollSmoother, smooth 1.15) only with a fine pointer on screens at least 900 by 600. Touch keeps native scroll.
+- Smooth scrolling (ScrollSmoother, smooth 0.7) only with a fine pointer on screens at least 900 by 600. Touch keeps native scroll.
 - Hero: the two headline lines rise out of masks, the still opens from the top and settles from a slight zoom, then the sentence and actions fade up. About one second. The still drifts as you scroll.
 - Statement: words fill from faint to full ink as you read down (scrubbed). The paragraph keeps its full text as an aria-label.
 - Services (desktop): the section pins and steps through six chapters with a 1-of-6 counter and progress bar, snapping to each chapter. On smaller screens each picture eases from a slight zoom instead.
 - Detail: the halftone close-up zooms out as it passes.
 - Sample work (desktop): pins and moves sideways. Tabbing to a card scrolls it on screen. Smaller screens fade cards in.
 - Why us: each row's rule draws across, then its text fades up. Footer: the 313 mark rises into place.
-- Keyboard focus is kept on screen while smooth scrolling. Hash links and the quote starter use the smoother and then move focus.
+- Keyboard focus is kept on screen while smooth scrolling. Menu links and the quote starter glide to nearby targets; for anything more than a screen and a half away the page fades out, jumps and fades back in (about half a second), then focus moves to the section heading or the Name field.
 
 ## Imagery
 
