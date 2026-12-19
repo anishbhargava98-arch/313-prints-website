@@ -52,12 +52,12 @@ GSAP is used under its standard no-charge license: https://gsap.com/standard-lic
 
 ## Claude Code skills
 
-`.claude/skills/` holds the Claude Code skills used on this project. They load automatically when you open the repository in Claude Code.
+`.claude/skills/` holds the Claude Code skills chosen for this project. They load automatically when you open the repository in Claude Code.
 
-- **Marketing:** 27 skills from [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills), picked for a local business: copywriting, copy-editing, SEO, schema, social, emails, ads, competitors, offers, referrals and more.
+- **Marketing (15):** from [Corey Haines' marketingskills](https://github.com/coreyhaines31/marketingskills), picked for a local print shop: product-marketing, copywriting, seo-audit, schema, cro, social, emails, ads, ad-creative, offers, referrals, customer-research, competitor-profiling, marketing-plan and analytics. Start with product-marketing: the others read the summary it writes.
 - **Writing:** [Humanizer](https://github.com/blader/humanizer), which takes AI tells out of text.
-- **Research:** [Last 30 days](https://github.com/mvanhorn/last30days-skill). Its demo images were left out. It works best with the optional API keys its README lists.
-- **Anthropic:** canvas-design, theme-factory, webapp-testing, algorithmic-art and web-artifacts-builder from [anthropics/skills](https://github.com/anthropics/skills).
-- **Workflow:** all 15 skills from [Superpowers](https://github.com/obra/superpowers), without its startup hook.
+- **Print design:** canvas-design from [anthropics/skills](https://github.com/anthropics/skills), for posters, flyers and other static pieces.
+- **Website quality:** [Hallmark](https://github.com/Nutlope/hallmark), the rulebook and checker this site was built with; web-design-guidelines from [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), an accessibility and usability review; and webapp-testing from [anthropics/skills](https://github.com/anthropics/skills), for browser tests.
+- **Fixing problems:** systematic-debugging and verification-before-completion from [Superpowers](https://github.com/obra/superpowers).
 
-Each set keeps its license: the Anthropic skills carry their own `LICENSE.txt`, and the others are in `.claude/skill-licenses/`. These are copies; to update one, copy the newer version from its repository.
+The skill files are unchanged copies of the originals, except that the marketing skills' `evals/` folders (test data for the skills' authors) were left out. Licenses: the Anthropic skills and Hallmark carry their own license files; the others are in `.claude/skill-licenses/`. To update a skill, copy the newer version from its repository.
